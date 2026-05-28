@@ -1,0 +1,278 @@
+
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Дашита Денисова 🌙</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #1c1c2e 0%, #090909 70%);
+      color: #f1f1f1;
+      font-family: Georgia, serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 850px;
+      background: rgba(0,0,0,0.65);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 40px rgba(255,0,80,0.15);
+      position: relative;
+      overflow: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.4rem;
+      margin-bottom: 20px;
+      color: #f8d7ff;
+      text-shadow: 0 0 10px rgba(255,255,255,0.2);
+    }
+
+    p {
+      line-height: 1.8;
+      margin-bottom: 18px;
+      color: #dddddd;
+      font-size: 1.05rem;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .button {
+      margin-top: 25px;
+      background: linear-gradient(135deg,#862d86,#c92f5d);
+      border: none;
+      color: white;
+      padding: 14px 24px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s ease;
+      display: inline-block;
+    }
+
+    .button:hover {
+      transform: scale(1.04);
+      box-shadow: 0 0 15px rgba(255,80,120,0.4);
+    }
+
+    .center {
+      text-align: center;
+    }
+
+    .riddle {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(255,255,255,0.03);
+      border-left: 4px solid #c92f5d;
+      border-radius: 10px;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-top: 12px;
+      border-radius: 8px;
+      border: none;
+      background: rgba(255,255,255,0.08);
+      color: white;
+      font-size: 1rem;
+    }
+
+    .image-container {
+      margin-top: 30px;
+      text-align: center;
+    }
+
+    .image-container img {
+      width: 100%;
+      max-width: 550px;
+      border-radius: 20px;
+      border: 2px solid rgba(255,255,255,0.1);
+      box-shadow: 0 0 30px rgba(255,0,80,0.25);
+    }
+
+    .quote {
+      margin-top: 25px;
+      font-style: italic;
+      color: #f3d7ff;
+      text-align: center;
+    }
+
+    .moon {
+      position: absolute;
+      top: -60px;
+      right: -60px;
+      width: 180px;
+      height: 180px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.18), transparent 70%);
+      filter: blur(5px);
+    }
+
+    .small {
+      font-size: 0.9rem;
+      opacity: 0.75;
+      margin-top: 12px;
+    }
+
+    @media(max-width:700px){
+      .container {
+        padding: 28px;
+      }
+
+      h1 {
+        font-size: 1.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="moon"></div>
+
+  <section id="intro">
+    <h1>Дашита Денисова 🌙</h1>
+
+    <p>
+      Buenas noches, mi estimada y distinguida escritora 😌
+    </p>
+
+    <p>
+      Si estás leyendo esto, significa que has sido convocada a participar en un pequeño misterio digital preparado especialmente para vuestra ilustre persona.
+    </p>
+
+    <p>
+      No será particularmente difícil... aunque tampoco garantizo que salgáis psicológicamente intacta 😌
+    </p>
+
+    <div class="center">
+      <button class="button" onclick="nextStep('step1')">
+        Aceptar el desafío
+      </button>
+    </div>
+  </section>
+
+  <section id="step1" class="hidden">
+    <h1>Primer enigma</h1>
+
+    <div class="riddle">
+      <p>
+        ¿Cómo se llamaba aquella paloma coja que adoptamos temporalmente entre caos, memes y conversaciones extrañas? 🕊️
+      </p>
+
+      <input type="text" id="answer1" placeholder="Tu respuesta aquí..." />
+
+      <button class="button" onclick="checkAnswer1()">
+        Confirmar
+      </button>
+
+      <p class="small">Pista: tenía nombre ruso 😌</p>
+    </div>
+  </section>
+
+  <section id="step2" class="hidden">
+    <h1>Segundo enigma</h1>
+
+    <div class="riddle">
+      <p>
+        Completa la frase:
+      </p>
+
+      <p>
+        "No te dejaría ir tan..." 😏
+      </p>
+
+      <input type="text" id="answer2" placeholder="Tu respuesta aquí..." />
+
+      <button class="button" onclick="checkAnswer2()">
+        Continuar
+      </button>
+    </div>
+  </section>
+
+  <section id="final" class="hidden">
+    <h1>Feliz cumpleaños, Dasha 🖤🌙</h1>
+
+    <p>
+      Y así, tras sobrevivir a los enigmas del folclore salvadoreño y las extrañas ideas de este humilde chico latinoamericano... habéis llegado al final 😌
+    </p>
+
+    <p>
+      Honestamente no sabía muy bien qué regalarle a una escritora rusa amante del horror, los gatos, los Legos, los cuentos y el caos cultural.
+    </p>
+
+    <p>
+      Así que terminé haciendo esto 🤣
+    </p>
+
+    <div class="image-container">
+      <!-- CAMBIA birthday-image.jpg POR TU IMAGEN -->
+      <img src="birthday-image.png" alt="Feliz cumpleaños Dasha" />
+    </div>
+
+    <p class="quote">
+      “Que vuestra caótica mente literaria siga perturbando este mundo muchos años más.”
+    </p>
+
+    <p class="center small">
+      Con cariño desde El Salvador 😌
+    </p>
+  </section>
+
+</div>
+
+<script>
+
+function nextStep(id){
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById(id).classList.remove('hidden');
+}
+
+function checkAnswer1(){
+  const answer = document.getElementById('answer1').value.toLowerCase().trim();
+
+  if(answer.includes('stiva')){
+    document.getElementById('step1').classList.add('hidden');
+    document.getElementById('step2').classList.remove('hidden');
+  } else {
+    alert('Hmm... creo que esa pobre paloma estaría decepcionada 🕊️');
+  }
+}
+
+function checkAnswer2(){
+  const answer = document.getElementById('answer2').value.toLowerCase().trim();
+
+  if(answer.includes('facil') || answer.includes('fácil')){
+    document.getElementById('step2').classList.add('hidden');
+    document.getElementById('final').classList.remove('hidden');
+  } else {
+    alert('No no no... alguien no estaba poniendo atención 😏');
+  }
+}
+
+</script>
+
+</body>
+</html>
